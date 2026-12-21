@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>マイページ｜figurer.jp</title>
+<meta name="description" content="figurer.jp マイページ（ご注文履歴）。">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@700;900&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="theme-dark">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="wrap header-in">
+  <a class="logo" href="index.html" aria-label="figurer.jp ホーム"><img class="logo-img" src="assets/img/figurer-logo.png" alt="" width="34" height="34"><span>figurer.jp<small>FIGURE ONLINE STORE</small></span></a>
+  <div class="h-actions">
+    <a class="icon-btn" href="cart.html" aria-label="カート"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 12H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg><span class="cart-badge" id="cartBadge" hidden>0</span></a>
+    <a class="icon-btn" href="mypage.html" aria-label="マイページ"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></a>
+    <a class="btn btn--ghost btn--sm" href="index.html">ホームへ</a>
+  </div>
+</div></header>
+<main class="wrap shop-wrap" id="main">
+<nav class="crumb page-head" aria-label="パンくず" style="padding-bottom:0"><a href="index.html">ホーム</a> ／ マイページ</nav>
+<h1 style="font-family:var(--font-serif);font-size:clamp(24px,4vw,38px);margin:6px 0 4px">マイページ</h1>
+<p class="pdp-note">この端末に保存されたご注文履歴です（会員登録機能は準備中）。</p>
+<div id="orders" aria-live="polite"></div>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="foot-bottom"><span>© 2026 figurer.jp</span><span><a href="legal/tokushoho.html">特定商取引法</a> ／ <a href="legal/privacy.html">プライバシーポリシー</a> ／ <a href="legal/returns.html">配送・返品</a> ／ <a href="help.html">ヘルプ</a></span></div><p class="foot-note">販売元：株式会社ウッズ・コーポレーション。お問い合わせ：<a href="mailto:contact@woods-corp.jp">contact@woods-corp.jp</a></p></div></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shop.js"></script>
+<script>
+(function(){
+  var box=document.getElementById('orders');
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
+  function render(){
+    var os=FIGSHOP.orders();
+    if(!os.length){ box.innerHTML='<div class="empty-box"><p style="margin:0 0 14px">まだご注文はありません。</p><a class="btn btn--primary" href="products/index.html">商品一覧へ</a></div>'; return; }
+    box.innerHTML=os.map(function(o){
+      var its=(o.items||[]).map(function(it){ return '<li><span>'+esc(it.title)+'</span><span>'+FIGSHOP.yen(it.price)+'</span></li>'; }).join('');
+      var d=(o.at||'').slice(0,10).replace(/-/g,'.');
+      return '<div class="cart-sum" style="margin-bottom:12px"><div class="row"><strong>'+esc(o.id)+'</strong><span>'+d+'</span></div><ul class="sum-items" style="margin:8px 0 0">'+its+'</ul><div class="row total"><span>合計（税込）</span><span>'+FIGSHOP.yen(o.sub)+'</span></div><div class="row"><span>お届け先</span><span>'+esc(o.name)+' さま ／ 〒'+esc(o.zip)+' '+esc(o.pref)+esc(o.addr)+'</span></div><div class="row"><span>状態</span><span>ご予約受付（お支払い・決済は決済時にご案内）</span></div></div>';
+    }).join('')+'<p class="pdp-note"><a href="contact.html">お問い合わせ</a> ／ <a href="help.html">ヘルプ</a></p>';
+  }
+  render();
+})();
+</script>
+</body>
+</html>

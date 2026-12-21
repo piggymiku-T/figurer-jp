@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-base="../../">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,7 +23,7 @@
 </head>
 <body class="theme-dark">
 <a class="skip" href="#main">本文へスキップ</a>
-<header class="site-header"><div class="wrap header-in"><a class="logo" href="../../index.html"><img class="logo-img" src="../../assets/img/figurer-logo.png" alt="" width="34" height="34"><span>figurer.jp<small>FIGURE ONLINE STORE</small></span></a><div class="h-actions"><a class="btn btn--ghost btn--sm" href="../../index.html">ホームへ</a></div></div></header>
+<header class="site-header"><div class="wrap header-in"><a class="logo" href="../../index.html"><img class="logo-img" src="../../assets/img/figurer-logo.png" alt="" width="34" height="34"><span>figurer.jp<small>FIGURE ONLINE STORE</small></span></a><div class="h-actions"><a class="icon-btn" href="../../cart.html" aria-label="カート"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 12H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg><span class="cart-badge" id="cartBadge" hidden>0</span></a><a class="btn btn--ghost btn--sm" href="../../index.html">ホームへ</a></div></div></header>
 <main class="wrap" id="main">
   <nav class="crumb page-head" aria-label="パンくず" style="padding-bottom:0"><a href="../../index.html">ホーム</a> ／ <a href="../../index.html#collection">コレクション</a> ／ <a href="../../index.html#collection">一騎当千 Western Wolves</a> ／ 一騎当千 Western Wolves 関羽雲長（SKU1）</nav>
   <article class="pdp">
@@ -54,6 +54,8 @@
   </section>
 </main>
 <footer class="site-footer"><div class="wrap"><div class="foot-bottom"><span>© 2026 figurer.jp</span><span><a href="../../legal/tokushoho.html">特定商取引法</a> ／ <a href="../../legal/privacy.html">プライバシーポリシー</a> ／ <a href="../../legal/returns.html">配送・返品</a></span></div><p class="foot-note">販売元：株式会社ウッズ・コーポレーション。お問い合わせ：<a href="mailto:contact@woods-corp.jp">contact@woods-corp.jp</a></p></div></footer>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/shop.js"></script>
 <script>
 (function(){var m=document.getElementById('pdpMain'),t=document.getElementById('pdpThumbs');if(!m||!t)return;
  t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;m.src=b.getAttribute('data-src');Array.prototype.forEach.call(t.querySelectorAll('button'),function(x){x.setAttribute('aria-current',x===b?'true':'false');});});})();

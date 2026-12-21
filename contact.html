@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>お問い合わせ｜figurer.jp</title>
+<meta name="description" content="figurer.jp へのお問い合わせ（メールにて承ります）。">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@700;900&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="theme-dark">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="wrap header-in">
+  <a class="logo" href="index.html" aria-label="figurer.jp ホーム"><img class="logo-img" src="assets/img/figurer-logo.png" alt="" width="34" height="34"><span>figurer.jp<small>FIGURE ONLINE STORE</small></span></a>
+  <div class="h-actions">
+    <a class="icon-btn" href="cart.html" aria-label="カート"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 12H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg><span class="cart-badge" id="cartBadge" hidden>0</span></a>
+    <a class="icon-btn" href="mypage.html" aria-label="マイページ"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></a>
+    <a class="btn btn--ghost btn--sm" href="index.html">ホームへ</a>
+  </div>
+</div></header>
+<main class="wrap shop-wrap" id="main">
+<nav class="crumb page-head" aria-label="パンくず" style="padding-bottom:0"><a href="index.html">ホーム</a> ／ お問い合わせ</nav>
+<h1 style="font-family:var(--font-serif);font-size:clamp(24px,4vw,38px);margin:6px 0 6px">お問い合わせ</h1>
+<p class="pdp-note">お問い合わせはメールにて承ります（contact@woods-corp.jp）。下のフォームから作成されるメールをご送信ください。</p>
+<form id="cForm" class="form-grid" novalidate style="margin-top:14px">
+  <div class="f-row"><label for="cName">お名前<span class="req">必須</span></label><input id="cName" type="text" placeholder="山田 太郎"></div>
+  <div class="f-row"><label for="cMail">メールアドレス<span class="req">必須</span></label><input id="cMail" type="email" placeholder="you@example.com"></div>
+  <div class="f-2">
+    <div class="f-row"><label for="cCat">件名</label><select id="cCat"><option>ご予約について</option><option>お支払い・決済について</option><option>配送について</option><option>返品・交換について</option><option>その他</option></select></div>
+    <div class="f-row"><label for="cOrder">注文番号（任意）</label><input id="cOrder" type="text" placeholder="FG-20261222-XXXX"></div>
+  </div>
+  <div class="f-row"><label for="cBody">お問い合わせ内容<span class="req">必須</span></label><textarea id="cBody" placeholder="ご質問の内容をご記入ください"></textarea></div>
+  <p class="f-err" id="cErr"></p>
+  <div class="cart-actions"><button class="btn btn--primary" type="submit">メールを作成する</button><a class="btn btn--ghost" href="help.html">ヘルプを見る</a></div>
+</form>
+<div id="cOut" class="hidden"><div class="pay-box" style="margin-top:16px"><strong style="font-size:13px">メールの準備ができました</strong><br><a class="btn btn--primary btn--sm" id="cSend" href="#" style="margin-top:10px">メールで送信（contact@woods-corp.jp）</a><p class="pdp-note" style="margin-top:10px">メールソフトが開かない場合は、下の内容をコピーして contact@woods-corp.jp 宛に送信してください。</p></div><pre class="mail-preview" id="cPrev"></pre></div>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="foot-bottom"><span>© 2026 figurer.jp</span><span><a href="legal/tokushoho.html">特定商取引法</a> ／ <a href="legal/privacy.html">プライバシーポリシー</a> ／ <a href="legal/returns.html">配送・返品</a> ／ <a href="help.html">ヘルプ</a></span></div><p class="foot-note">販売元：株式会社ウッズ・コーポレーション。お問い合わせ：<a href="mailto:contact@woods-corp.jp">contact@woods-corp.jp</a></p></div></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shop.js"></script>
+<script>
+(function(){
+  var f=document.getElementById('cForm');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('cName').value.trim(), m=document.getElementById('cMail').value.trim(), c=document.getElementById('cCat').value, o=document.getElementById('cOrder').value.trim(), b=document.getElementById('cBody').value.trim();
+    var err=document.getElementById('cErr');
+    if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)||!b){ err.textContent='お名前・正しいメールアドレス・お問い合わせ内容を入力してください。'; return; }
+    err.textContent='';
+    var body='お名前：'+n+'\nメール：'+m+'\n件名：'+c+(o?'\n注文番号：'+o:'')+'\n\n'+b+'\n';
+    document.getElementById('cPrev').textContent=body;
+    document.getElementById('cSend').href='mailto:contact@woods-corp.jp?subject='+encodeURIComponent('【figurer.jp】'+c+(o?'（'+o+'）':''))+'&body='+encodeURIComponent(body);
+    document.getElementById('cOut').classList.remove('hidden');
+    document.getElementById('cOut').scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+})();
+</script>
+</body>
+</html>

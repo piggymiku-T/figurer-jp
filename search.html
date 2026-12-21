@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>検索｜figurer.jp</title>
+<meta name="description" content="figurer.jp の商品検索。">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@700;900&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="theme-dark">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="wrap header-in">
+  <a class="logo" href="index.html" aria-label="figurer.jp ホーム"><img class="logo-img" src="assets/img/figurer-logo.png" alt="" width="34" height="34"><span>figurer.jp<small>FIGURE ONLINE STORE</small></span></a>
+  <div class="h-actions">
+    <a class="icon-btn" href="cart.html" aria-label="カート"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 12H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg><span class="cart-badge" id="cartBadge" hidden>0</span></a>
+    <a class="icon-btn" href="mypage.html" aria-label="マイページ"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></a>
+    <a class="btn btn--ghost btn--sm" href="index.html">ホームへ</a>
+  </div>
+</div></header>
+<main class="wrap shop-wrap" id="main">
+<nav class="crumb page-head" aria-label="パンくず" style="padding-bottom:0"><a href="index.html">ホーム</a> ／ 検索</nav>
+<h1 style="font-family:var(--font-serif);font-size:clamp(24px,4vw,38px);margin:6px 0 6px">検索</h1>
+<form class="search" id="sForm" role="search" style="max-width:none;margin:0 0 16px"><input type="search" id="sInput" placeholder="作品名・シリーズ・商品名で探す" aria-label="商品を検索"><button type="submit" aria-label="検索"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></form>
+<div id="sRes" aria-live="polite"></div>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="foot-bottom"><span>© 2026 figurer.jp</span><span><a href="legal/tokushoho.html">特定商取引法</a> ／ <a href="legal/privacy.html">プライバシーポリシー</a> ／ <a href="legal/returns.html">配送・返品</a> ／ <a href="help.html">ヘルプ</a></span></div><p class="foot-note">販売元：株式会社ウッズ・コーポレーション。お問い合わせ：<a href="mailto:contact@woods-corp.jp">contact@woods-corp.jp</a></p></div></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shop.js"></script>
+<script>
+(function(){
+  var q=(new URLSearchParams(location.search).get('q')||'').trim();
+  document.getElementById('sInput').value=q;
+  document.getElementById('sForm').addEventListener('submit',function(e){ e.preventDefault(); var v=document.getElementById('sInput').value.trim(); location.href='search.html?q='+encodeURIComponent(v); });
+  var P=(window.FIG&&FIG.products)||[], box=document.getElementById('sRes');
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
+  if(!q){ box.innerHTML='<p class="pdp-note">検索キーワードを入力してください。</p>'; return; }
+  var k=q.toLowerCase();
+  var hit=P.filter(function(p){ return [p.title,p.series,p.manufacturer,p.category].join(' ').toLowerCase().indexOf(k)>=0; });
+  if(!hit.length){ box.innerHTML='<div class="empty-box"><p style="margin:0 0 14px">「'+esc(q)+'」に一致する商品はありません。</p><a class="btn btn--primary" href="products/index.html">商品一覧へ</a></div>'; return; }
+  box.innerHTML='<p class="pdp-note">「'+esc(q)+'」の検索結果：'+hit.length+' 件</p><ul class="cart-list">'+hit.map(function(p){
+    var st=p.stock_status==='preorder'?'予約受付中':'販売終了・完売御礼';
+    return '<li class="cart-item"><a href="products/'+p.slug+'/"><img src="'+(p.images&&p.images[0]?p.images[0].url:'')+'" alt="" width="84" height="105" loading="lazy"></a><div><h2><a href="products/'+p.slug+'/">'+esc(p.title)+'</a></h2><div class="ci-meta">'+esc(p.series)+' ／ '+st+'</div><div class="ci-meta">'+(p.price_tax?FIGSHOP.yen(p.price_tax)+'（税込）':'—')+'</div></div></a></li>';
+  }).join('')+'</ul>';
+})();
+</script>
+</body>
+</html>

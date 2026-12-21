@@ -1,6 +1,7 @@
 /* figurer.jp — レンダラ（4 SKU・ダークテーマ） */
 (function () {
   'use strict';
+  document.documentElement.classList.add('has-js');
   var FIG = window.FIG || {};
   var P = FIG.products || [];
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -49,6 +50,7 @@
           '<a class="bigcard-title" href="' + productUrl(p) + '" data-track="card_click" data-slug="' + esc(p.slug) + '">' + esc(p.title) + '</a>' +
           '<div class="bigcard-meta">' + (p.price_tax ? '<span class="bigcard-price">' + yen(p.price_tax) + '<small>税込</small></span>' : '<span class="bigcard-price bigcard-price--end">販売終了・完売御礼</span>') + '<span class="bigcard-date">' + dateTxt + '</span></div>' +
           bonus +
+          (p.stock_status === 'preorder' ? '<button type="button" class="btn btn--primary btn--sm card-add" data-add-to-cart="' + esc(p.slug) + '">カートに入れる</button>' : '') +
         '</div>' +
       '</article>';
     }).join('');
@@ -206,21 +208,26 @@
     track(el.getAttribute('data-track'), { slug: el.getAttribute('data-slug') || undefined, label: (el.textContent || '').trim().slice(0, 40) });
   });
 
-  /* ---------- 出現アニメ（.reveal → .is-visible／JS 無効時は最初から表示） ---------- */
-  if ('IntersectionObserver' in window) {
-    var mods = $$('.module');
-    mods.forEach(function (m) { m.classList.add('reveal'); });
+  /* ---------- 出現アニメ（.reveal → .is-visible / threshold .12・rootMargin -10% / 降級あり） ---------- */
+  function initReveal() {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var sel = '.module, .bigcard, .board-col, .rank-item, .review, .nextband, .cal-list li, #calList li, #newsList li, .rel-card';
+    var els = $$(sel).filter(function (el) { return !el.classList.contains('reveal'); });
+    if (!els.length) return;
+    els.forEach(function (el, i) { el.classList.add('reveal'); if (!el.style.getPropertyValue('--delay')) el.style.setProperty('--delay', ((i % 4) * 60) + 'ms'); });
+    if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('is-visible'); }); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.02 });
-    mods.forEach(function (m) { io.observe(m); });
-    /* フォールバック：IO が発火しない環境でも必ず表示（rAF/scroll/load） */
-    var pending = mods.slice();
+    }, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+    /* フォールバック：IO が発火しない環境でも必ず表示 */
+    var pending = els.slice();
     function sweep() {
       var h = window.innerHeight || document.documentElement.clientHeight;
-      pending = pending.filter(function (m) {
-        var r = m.getBoundingClientRect();
-        if (r.top < h * 0.95 && r.bottom > 0) { m.classList.add('is-visible'); try { io.unobserve(m); } catch (e) {} return false; }
+      pending = pending.filter(function (el) {
+        if (el.classList.contains('is-visible')) return false;
+        var r = el.getBoundingClientRect();
+        if (r.top < h * 0.9 && r.bottom > 0) { el.classList.add('is-visible'); try { io.unobserve(el); } catch (e) {} return false; }
         return true;
       });
     }
@@ -229,10 +236,20 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     window.addEventListener('load', sweep);
-    sweep(); setTimeout(sweep, 300);
-  } else {
-    $$('.module').forEach(function (m) { m.classList.add('is-visible'); });
+    sweep(); setTimeout(sweep, 300); setTimeout(sweep, 1200);
   }
+  initReveal();
+
+  /* ---------- 背景動画：低モーション設定なら静止画に ---------- */
+  (function () {
+    var bgv = $$('.hero-visual-video, .nextband-video');
+    if (!bgv.length) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bgv.forEach(function (v) {
+      if (reduce) { try { v.pause(); v.removeAttribute('autoplay'); } catch (e) {} return; }
+      v.muted = true; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+    });
+  })();
 
   /* ---------- カード動画（SKU1）：PC=hover 再生／タッチ=ミュート自動再生 ---------- */
   (function initCardVideos() {

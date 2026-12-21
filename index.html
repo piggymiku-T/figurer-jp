@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@700;900&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">
 {
@@ -55,7 +56,7 @@
       <img class="logo-img" src="assets/img/figurer-logo.png" alt="" width="34" height="34">
       <span>figurer.jp<small>FIGURE ONLINE STORE</small></span>
     </a>
-    <form class="search" id="searchForm" role="search" action="coming-soon.html" method="get">
+    <form class="search" id="searchForm" role="search" action="search.html" method="get">
       <input type="search" name="q" id="searchInput" placeholder="作品名・シリーズで探す" aria-label="商品を検索">
       <button type="submit" aria-label="検索">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -69,11 +70,11 @@
       <a href="#news">お知らせ</a>
     </nav>
     <div class="h-actions">
-      <a class="icon-btn" href="coming-soon.html?p=/cart" aria-label="カート">
+      <a class="icon-btn" href="cart.html" aria-label="カート">
         <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 12H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg>
         <span class="cart-badge" id="cartBadge" hidden>0</span>
       </a>
-      <a class="icon-btn" href="coming-soon.html?p=/mypage" aria-label="マイページ">
+      <a class="icon-btn" href="mypage.html" aria-label="マイページ">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
       </a>
       <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
@@ -92,7 +93,7 @@
         <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <form class="drawer-search" action="coming-soon.html" method="get" role="search">
+    <form class="drawer-search" action="search.html" method="get" role="search">
       <input type="search" name="q" placeholder="商品を検索" aria-label="商品を検索">
       <button class="btn btn--primary btn--sm" type="submit">検索</button>
     </form>
@@ -102,7 +103,7 @@
     <a href="#reviews">レビュー</a>
     <a href="#calendar">今後の予定</a>
     <a href="#news">お知らせ</a>
-    <a href="coming-soon.html?p=/mypage">マイページ</a>
+    <a href="mypage.html">マイページ</a>
   </div>
 </div>
 
@@ -125,7 +126,8 @@
           <p class="hero-note">※ 価格・締切・発売日は予告なく変更となる場合があります。</p>
         </div>
         <div class="hero-visual">
-          <img src="assets/img/hero-dark.svg" alt="figurer.jp のキービジュアル" width="1600" height="1000" fetchpriority="high" decoding="async">
+          <video class="hero-visual-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-bg-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/hero-bg.mp4" type="video/mp4"></video>
+          <p class="hero-visual-cap">闇を纏う造形に、<br><em>光を灯す。</em></p>
         </div>
       </div>
     </div>
@@ -193,10 +195,13 @@
   <section class="module" id="next" aria-labelledby="h-next">
     <div class="wrap">
       <div class="nextband">
+        <video class="nextband-video" autoplay muted loop playsinline preload="none" poster="assets/video/coming-soon-bg-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/coming-soon-bg.mp4" type="video/mp4"></video>
+        <div class="nextband-inner">
         <span class="eyebrow">NEXT — COMING SOON</span>
         <h2 id="h-next">次なる造形は、<br>まだ闇の中に。</h2>
         <p>本数は、増やす。ではなく、増えたときに、また大きく見せる。<br>次の予約は、お知らせでいちばんに。</p>
         <a class="btn btn--ghost" href="#board">予約受付中を見る</a>
+        </div>
       </div>
     </div>
   </section>
@@ -238,17 +243,17 @@
         <ul>
           <li><a href="products/index.html">商品一覧</a></li>
           <li><a href="#board">いまの状態</a></li>
-          <li><a href="coming-soon.html?p=/ranking">ランキング</a></li>
+          <li><a href="#ranking">ランキング</a></li>
           <li><a href="legal/returns.html">配送・お支払い・返品について</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h3>SUPPORT</h3>
         <ul>
-          <li><a href="coming-soon.html?p=/help">ヘルプ・よくある質問</a></li>
-          <li><a href="coming-soon.html?p=/contact">お問い合わせ</a></li>
-          <li><a href="coming-soon.html?p=/mypage">マイページ</a></li>
-          <li><a href="coming-soon.html?p=/cart">カート</a></li>
+          <li><a href="help.html">ヘルプ・よくある質問</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+          <li><a href="mypage.html">マイページ</a></li>
+          <li><a href="cart.html">カート</a></li>
         </ul>
       </div>
       <div class="foot-col">
@@ -270,6 +275,7 @@
 </footer>
 
 <script src="assets/js/data.js"></script>
+<script src="assets/js/shop.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ご予約のお申し込み｜figurer.jp</title>
+<meta name="description" content="figurer.jp ご予約のお申し込み（お届け先入力・内容確認・完了）。">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@700;900&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="theme-dark">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="wrap header-in">
+  <a class="logo" href="index.html" aria-label="figurer.jp ホーム"><img class="logo-img" src="assets/img/figurer-logo.png" alt="" width="34" height="34"><span>figurer.jp<small>FIGURE ONLINE STORE</small></span></a>
+  <div class="h-actions">
+    <a class="icon-btn" href="cart.html" aria-label="カート"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 12H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg><span class="cart-badge" id="cartBadge" hidden>0</span></a>
+    <a class="icon-btn" href="mypage.html" aria-label="マイページ"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></a>
+    <a class="btn btn--ghost btn--sm" href="index.html">ホームへ</a>
+  </div>
+</div></header>
+<main class="wrap shop-wrap" id="main">
+<nav class="crumb page-head" aria-label="パンくず" style="padding-bottom:0"><a href="index.html">ホーム</a> ／ <a href="cart.html">カート</a> ／ ご予約のお申し込み</nav>
+<h1 style="font-family:var(--font-serif);font-size:clamp(24px,4vw,38px);margin:6px 0 4px">ご予約のお申し込み</h1>
+<ol class="steps" id="steps"><li class="is-active" data-step="1">1. お届け先・お支払い</li><li data-step="2">2. 内容の確認</li><li data-step="3">3. 完了</li></ol>
+
+<section id="step1">
+  <form id="orderForm" class="form-grid" novalidate autocomplete="on">
+    <div class="f-row"><label for="name">お名前<span class="req">必須</span></label><input id="name" name="name" type="text" autocomplete="name" placeholder="山田 太郎"><span class="f-err" data-err="name"></span></div>
+    <div class="f-row"><label for="kana">フリガナ<span class="req">必須</span></label><input id="kana" name="kana" type="text" placeholder="ヤマダ タロウ"><span class="f-err" data-err="kana"></span></div>
+    <div class="f-2">
+      <div class="f-row"><label for="zip">郵便番号<span class="req">必須</span></label><input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="4600011"><span class="f-err" data-err="zip"></span></div>
+      <div class="f-row"><label for="tel">電話番号<span class="req">必須</span></label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="09012345678"><span class="f-err" data-err="tel"></span></div>
+    </div>
+    <div class="f-row"><label for="pref">都道府県<span class="req">必須</span></label><select id="pref" name="pref"><option value="東京都" selected>東京都</option><option value="北海道">北海道</option><option value="青森県">青森県</option><option value="岩手県">岩手県</option><option value="宮城県">宮城県</option><option value="秋田県">秋田県</option><option value="山形県">山形県</option><option value="福島県">福島県</option><option value="茨城県">茨城県</option><option value="栃木県">栃木県</option><option value="群馬県">群馬県</option><option value="埼玉県">埼玉県</option><option value="千葉県">千葉県</option><option value="神奈川県">神奈川県</option><option value="新潟県">新潟県</option><option value="富山県">富山県</option><option value="石川県">石川県</option><option value="福井県">福井県</option><option value="山梨県">山梨県</option><option value="長野県">長野県</option><option value="岐阜県">岐阜県</option><option value="静岡県">静岡県</option><option value="愛知県">愛知県</option><option value="三重県">三重県</option><option value="滋賀県">滋賀県</option><option value="京都府">京都府</option><option value="大阪府">大阪府</option><option value="兵庫県">兵庫県</option><option value="奈良県">奈良県</option><option value="和歌山県">和歌山県</option><option value="鳥取県">鳥取県</option><option value="島根県">島根県</option><option value="岡山県">岡山県</option><option value="広島県">広島県</option><option value="山口県">山口県</option><option value="徳島県">徳島県</option><option value="香川県">香川県</option><option value="愛媛県">愛媛県</option><option value="高知県">高知県</option><option value="福岡県">福岡県</option><option value="佐賀県">佐賀県</option><option value="長崎県">長崎県</option><option value="熊本県">熊本県</option><option value="大分県">大分県</option><option value="宮崎県">宮崎県</option><option value="鹿児島県">鹿児島県</option><option value="沖縄県">沖縄県</option></select><span class="f-err" data-err="pref"></span></div>
+    <div class="f-row"><label for="addr">市区町村・番地<span class="req">必須</span></label><input id="addr" name="addr" type="text" autocomplete="street-address" placeholder="名古屋市中区大須1-7-14"><span class="f-err" data-err="addr"></span></div>
+    <div class="f-row"><label for="bldg">建物名・部屋番号<span class="req">任意</span></label><input id="bldg" name="bldg" type="text" placeholder="パークIMビル2F"><span class="f-err" data-err="bldg"></span></div>
+    <div class="f-row"><label for="email">メールアドレス<span class="req">必須</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"><span class="f-err" data-err="email"></span></div>
+    <div class="f-row"><label for="note">ご要望・ご質問<span class="req">任意</span></label><textarea id="note" name="note" placeholder="配送日時のご希望、領収書の宛名など"></textarea></div>
+    <div class="pay-box"><strong style="font-size:13px">お支払い方法</strong><br>クレジットカード（詳細は決済時にご案内）<br><span style="color:var(--c-text-3)">※ ご注文内容を確認後、担当者より決済方法とお手続きをご案内します。</span></div>
+    <div class="cart-actions"><button class="btn btn--primary" type="submit">内容を確認する</button><a class="btn btn--ghost" href="cart.html">カートへ戻る</a></div>
+  </form>
+</section>
+
+<section id="step2" class="hidden" aria-live="polite">
+  <div class="cart-sum" id="confirmBox"></div>
+  <ul class="sum-items" id="confirmItems"></ul>
+  <div class="pay-box" id="confirmPay"></div>
+  <label class="check-line"><input type="checkbox" id="agree"><span><a href="legal/tokushoho.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a>・<a href="legal/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>・<a href="legal/returns.html" target="_blank" rel="noopener">配送・お支払い・返品について</a>を確認し、同意します。</span></label>
+  <p class="f-err" id="agreeErr"></p>
+  <div class="cart-actions"><button class="btn btn--primary" type="button" id="submitOrder">注文を確定する</button><button class="btn btn--ghost" type="button" id="backTo1">入力に戻る</button></div>
+</section>
+
+<section id="step3" class="hidden" aria-live="polite">
+  <div class="done-box">
+    <p style="font-size:13px;letter-spacing:.12em;color:#A78BFA">THANK YOU</p>
+    <h2 style="font-family:var(--font-serif);margin:6px 0 2px">ご予約ありがとうございます</h2>
+    <p style="font-size:12px;color:var(--c-text-3);margin:0">注文番号</p>
+    <p class="order-id" id="orderId"></p>
+    <p>最後に、下のボタンから<strong>ご注文内容を記載したメール</strong>を送信してください。<br>担当者より決済方法とお支払いのご案内をお送りします（決済時にご案内）。</p>
+    <div class="cart-actions" style="justify-content:center"><a class="btn btn--primary" id="mailBtn" href="#">ご注文内容をメールで送信</a><button class="btn btn--ghost" type="button" id="copyBtn">内容をコピー</button><a class="btn btn--ghost" href="products/index.html">買い物を続ける</a></div>
+    <p style="font-size:12px;color:var(--c-text-3);margin-top:12px" id="mailNote">送信先：contact@woods-corp.jp</p>
+    <pre class="mail-preview" id="mailPreview"></pre>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer"><div class="wrap"><div class="foot-bottom"><span>© 2026 figurer.jp</span><span><a href="legal/tokushoho.html">特定商取引法</a> ／ <a href="legal/privacy.html">プライバシーポリシー</a> ／ <a href="legal/returns.html">配送・返品</a> ／ <a href="help.html">ヘルプ</a></span></div><p class="foot-note">販売元：株式会社ウッズ・コーポレーション。お問い合わせ：<a href="mailto:contact@woods-corp.jp">contact@woods-corp.jp</a></p></div></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shop.js"></script>
+<script>
+(function(){
+  var items=FIGSHOP.items();
+  if(!items.length){ location.replace('cart.html'); return; }
+  var form=document.getElementById('orderForm');
+  var s1=document.getElementById('step1'), s2=document.getElementById('step2'), s3=document.getElementById('step3');
+  var steps=document.getElementById('steps');
+  var data={};
+  function show(n){
+    [s1,s2,s3].forEach(function(el,i){ el.classList.toggle('hidden', i!==n-1); });
+    Array.prototype.forEach.call(steps.children,function(li,i){ li.classList.toggle('is-active', i===n-1); li.classList.toggle('is-done', i<n-1); });
+    window.scrollTo(0,0);
+  }
+  function setErr(name,msg){
+    var inp=form.elements[name]; var row=inp.closest('.f-row'); var err=form.querySelector('[data-err="'+name+'"]');
+    if(row) row.classList.toggle('is-invalid', !!msg); if(err) err.textContent=msg||'';
+  }
+  function validate(){
+    var d={}, ok=true;
+    ['name','kana','zip','tel','pref','addr','email','note','bldg'].forEach(function(k){ d[k]=(form.elements[k].value||'').trim(); });
+    Object.keys({name:1,kana:1,zip:1,tel:1,pref:1,addr:1,email:1}).forEach(function(k){ setErr(k,''); });
+    if(!d.name){ setErr('name','お名前を入力してください'); ok=false; }
+    if(!d.kana){ setErr('kana','フリガナを入力してください'); ok=false; }
+    if(!/^[0-9]{7}$/.test(d.zip.replace(/-/g,''))){ setErr('zip','郵便番号は7桁の数字で入力してください（例 4600011）'); ok=false; }
+    if(!/^[0-9+\-() ]{10,15}$/.test(d.tel)){ setErr('tel','電話番号を正しく入力してください（例 09012345678）'); ok=false; }
+    if(!d.addr){ setErr('addr','市区町村・番地を入力してください'); ok=false; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){ setErr('email','メールアドレスを正しく入力してください'); ok=false; }
+    if(ok){ d.zip=d.zip.replace(/-/g,''); data=d; }
+    return ok;
+  }
+  function sum(){ return items.reduce(function(s,it){ return s+(it.p.price_tax||0); },0); }
+  function renderConfirm(){
+    var sub=sum();
+    document.getElementById('confirmBox').innerHTML='<div class="row"><span>お名前</span><span>'+data.name+'（'+data.kana+'）</span></div>'+
+      '<div class="row"><span>お届け先</span><span>〒'+data.zip+' '+data.pref+data.addr+(data.bldg?' '+data.bldg:'')+'</span></div>'+
+      '<div class="row"><span>電話番号</span><span>'+data.tel+'</span></div>'+
+      '<div class="row"><span>メール</span><span>'+data.email+'</span></div>'+
+      (data.note?'<div class="row"><span>ご要望</span><span>'+data.note.replace(/</g,'&lt;')+'</span></div>':'')+
+      '<div class="row"><span>小計（税込）</span><span>'+FIGSHOP.yen(sub)+'</span></div>'+
+      '<div class="row"><span>送料</span><span>無料（早期予約キャンペーン）</span></div>'+
+      '<div class="row total"><span>合計（税込）</span><span>'+FIGSHOP.yen(sub)+'</span></div>';
+    document.getElementById('confirmItems').innerHTML=items.map(function(it){
+      var p=it.p;
+      return '<li><span>'+p.title+'（お一人様 1 個）<br><small style="color:var(--c-text-3)">予約締切 '+(p.preorder_deadline?p.preorder_deadline.replace(/-/g,'.'):'—')+'（予定）／ 納品予定 '+(p.release_date?p.release_date.replace(/-/g,'.'):'—')+'（予定）</small></span><span>'+FIGSHOP.yen(p.price_tax)+'</span></li>';
+    }).join('');
+    document.getElementById('confirmPay').innerHTML='<strong style="font-size:13px">お支払い・キャンセル</strong><br>お支払い方法：クレジットカード（詳細は決済時にご案内）<br>キャンセル条件：決済時にご案内／返品：不良品・破損の場合のみ交換対応いたします（<a href="legal/returns.html" target="_blank" rel="noopener">配送・お支払い・返品について</a>）';
+  }
+  form.addEventListener('submit',function(e){ e.preventDefault(); if(validate()){ data.items=items.map(function(it){return {slug:it.slug,title:it.p.title,price:it.p.price_tax};}); renderConfirm(); show(2); } });
+  document.getElementById('backTo1').addEventListener('click',function(){ show(1); });
+  var orderId='';
+  function pad(n){ return ('0'+n).slice(-2); }
+  function buildMail(o){
+    var L=[]; L.push('figurer.jp ご予約のお申込み'); L.push('注文番号：'+o.id); L.push('');
+    L.push('■ ご注文商品');
+    o.items.forEach(function(it){ L.push('・'+it.title+' ／ '+FIGSHOP.yen(it.price)+'（税込）／ 数量 1'); });
+    L.push(''); L.push('小計：'+FIGSHOP.yen(o.sub)+'（税込）'); L.push('送料：無料（早期予約キャンペーン）'); L.push('合計：'+FIGSHOP.yen(o.sub)+'（税込）'); L.push('');
+    L.push('■ お届け先'); L.push('お名前：'+o.name+'（'+o.kana+'）'); L.push('〒'+o.zip+' '+o.pref+o.addr+(o.bldg?' '+o.bldg:'')); L.push('電話番号：'+o.tel); L.push('メール：'+o.email);
+    if(o.note){ L.push('ご要望：'+o.note); }
+    L.push(''); L.push('お支払い方法：クレジットカード（詳細は決済時にご案内）'); L.push('キャンセル条件：決済時にご案内'); L.push('');
+    L.push('※ 本メールは figurer.jp のご予約フォームから作成されました。');
+    return L.join('\n');
+  }
+  document.getElementById('submitOrder').addEventListener('click',function(){
+    var ag=document.getElementById('agree');
+    if(!ag.checked){ document.getElementById('agreeErr').textContent='同意のチェックを入れてください。'; return; }
+    document.getElementById('agreeErr').textContent='';
+    var d=new Date(); orderId='FG-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+    var order={id:orderId,at:d.toISOString(),items:items.map(function(it){return {slug:it.slug,title:it.p.title,price:it.p.price_tax};}),sub:sum(),name:data.name,kana:data.kana,zip:data.zip,pref:data.pref,addr:data.addr,bldg:data.bldg,tel:data.tel,email:data.email,note:data.note};
+    FIGSHOP.saveOrder(order); FIGSHOP.clear();
+    var body=buildMail(order);
+    document.getElementById('orderId').textContent=orderId;
+    document.getElementById('mailPreview').textContent=body;
+    document.getElementById('mailBtn').href='mailto:contact@woods-corp.jp?subject='+encodeURIComponent('【figurer.jp】ご予約のお申込み '+orderId)+'&body='+encodeURIComponent(body);
+    document.getElementById('copyBtn').onclick=function(){ try{ navigator.clipboard.writeText(body).then(function(){ FIGSHOP.toast('ご注文内容をコピーしました'); },function(){ FIGSHOP.toast('コピーできませんでした'); }); }catch(e){ FIGSHOP.toast('コピーできませんでした'); } };
+    show(3);
+  });
+})();
+</script>
+</body>
+</html>

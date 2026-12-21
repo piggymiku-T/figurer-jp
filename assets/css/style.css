@@ -279,8 +279,6 @@ h1,h2,h3,p{margin:0}
 .pdp-note{margin-top:20px;background:var(--c-bg-subtle);border:1px solid var(--c-border);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--c-text-2);line-height:1.8}
 
 /* fade-up */
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .2s ease-out,transform .2s ease-out}
-.reveal.is-visible{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
   .reveal{opacity:1;transform:none}
@@ -509,10 +507,7 @@ body.theme-dark{font-family:"Noto Sans JP",var(--font)}
 /* ===== カード動画 ===== */
 .bigcard-media video.card-video{display:block;width:100%;height:100%;object-fit:cover;background:#0B0A12}
 /* ===== スクロール出現（JS が .reveal を付与。JS 無しなら .reveal が付かず白屏にならない）===== */
-.module.reveal{opacity:0;transform:translateY(22px)}
-.module.reveal.is-visible{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){
-  .module.reveal{opacity:1;transform:none;transition:none}
   .bigcard,.bigcard-media img,.bigcard-media video,.rank-item,.rel-card{transition:none}
   .bigcard:hover{transform:none}
 }
@@ -530,3 +525,79 @@ html.has-cursor .cursor-dot,html.has-cursor .cursor-ring{opacity:1}
   html.has-cursor.cursor-text .cursor-dot{opacity:0}
 }
 @media (hover:none),(pointer:coarse){ .cursor-dot,.cursor-ring{display:none !important} }
+
+/* ===== 購入導線（カート〜注文完了）===== */
+.card-add{width:100%;margin-top:12px}
+.btn[disabled],.btn.is-disabled{opacity:.45;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);display:flex;align-items:center;gap:12px;max-width:calc(100% - 28px);padding:12px 14px;border-radius:14px;background:#151226;border:1px solid rgba(139,107,255,.55);box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 22px rgba(139,107,255,.25);color:#EDE9FF;font-size:13px;z-index:10000;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.is-show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast-link{color:#C4B5FD;text-decoration:underline;white-space:nowrap}
+.toast-close{background:none;border:0;color:#9b93c0;font-size:18px;line-height:1;cursor:pointer;padding:2px 4px}
+.shop-wrap{max-width:980px;margin:0 auto}
+.cart-list{display:grid;gap:12px;margin:14px 0 20px;padding:0;list-style:none}
+.cart-item{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center;padding:12px;border:1px solid rgba(139,107,255,.25);border-radius:14px;background:rgba(255,255,255,.02)}
+.cart-item img{width:84px;height:105px;object-fit:cover;border-radius:10px;background:#0B0A12}
+.cart-item h2{font-size:14px;line-height:1.5;margin:0 0 4px}
+.cart-item .ci-meta{font-size:12px;color:var(--c-text-3)}
+.cart-item .ci-price{font-size:15px;font-weight:700;white-space:nowrap}
+.cart-item .ci-remove{display:block;margin-top:6px;background:none;border:0;color:#A78BFA;font-size:12px;text-decoration:underline;cursor:pointer;padding:2px 0}
+.cart-sum{border:1px solid rgba(139,107,255,.25);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.02);display:grid;gap:8px;font-size:14px}
+.cart-sum .row{display:flex;justify-content:space-between;gap:12px}
+.cart-sum .row.total{font-size:18px;font-weight:700;padding-top:8px;border-top:1px solid rgba(139,107,255,.25)}
+.cart-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.empty-box{text-align:center;padding:36px 18px;border:1px dashed rgba(139,107,255,.35);border-radius:16px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:6px 0 18px;font-size:12px}
+.steps li{padding:6px 12px;border-radius:999px;border:1px solid rgba(139,107,255,.25);color:var(--c-text-3)}
+.steps li.is-active{border-color:#8B6BFF;color:#fff;background:rgba(139,107,255,.16)}
+.steps li.is-done{border-color:rgba(139,107,255,.6);color:#C4B5FD}
+.form-grid{display:grid;gap:14px}
+.form-grid .f-row{display:grid;gap:6px}
+@media (min-width:640px){.form-grid .f-2{grid-template-columns:1fr 1fr;display:grid;gap:14px}}
+.form-grid label{font-size:13px;color:#CFC8EA}
+.form-grid .req{font-size:11px;color:#C4B5FD;margin-left:6px}
+.form-grid input,.form-grid select,.form-grid textarea{width:100%;padding:12px 12px;min-height:46px;border-radius:10px;border:1px solid rgba(139,107,255,.35);background:#100E1E;color:#fff;font-size:15px;font-family:inherit}
+.form-grid textarea{min-height:96px;resize:vertical}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{outline:2px solid #8B6BFF;outline-offset:1px}
+.form-grid .f-row.is-invalid input,.form-grid .f-row.is-invalid select{border-color:#A78BFA;box-shadow:0 0 0 2px rgba(139,107,255,.25)}
+.f-err{font-size:12px;color:#C4B5FD;min-height:0}
+.pay-box{border:1px solid rgba(139,107,255,.25);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.02)}
+.sum-items{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px}
+.sum-items li{display:flex;justify-content:space-between;gap:12px;font-size:13.5px}
+.check-line{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:13px;line-height:1.7}
+.check-line input{width:18px;height:18px;margin-top:2px;flex:0 0 auto}
+.done-box{border:1px solid rgba(139,107,255,.45);border-radius:16px;padding:20px;background:linear-gradient(180deg,rgba(139,107,255,.10),rgba(255,255,255,.01));text-align:center}
+.done-box .order-id{font-family:var(--font-en);font-size:20px;letter-spacing:.04em;color:#E9D48A;margin:6px 0 10px}
+.done-box p{font-size:13.5px;line-height:1.8}
+.mail-preview{text-align:left;white-space:pre-wrap;font-size:12.5px;line-height:1.7;border:1px dashed rgba(139,107,255,.3);border-radius:12px;padding:12px;margin-top:14px;color:#CFC8EA;max-height:240px;overflow:auto}
+.hidden{display:none !important}
+
+/* ===== 動画ヒーロー／NEXT バナー ===== */
+.hero-visual{position:relative;background:#0B0A12;aspect-ratio:4/3;overflow:hidden}
+.hero-visual-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}
+.hero-visual::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(11,10,18,.10) 0%,rgba(11,10,18,.18) 45%,rgba(11,10,18,.72) 82%,rgba(11,10,18,.92) 100%)}
+.hero-visual-cap{position:absolute;left:0;right:0;bottom:16px;z-index:2;margin:0;text-align:center;font-family:var(--font-serif);font-weight:900;font-size:clamp(15px,2.4vw,24px);line-height:1.5;letter-spacing:.08em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.hero-visual-cap em{font-style:normal;color:#C4B5FD}
+@media (min-width:960px){.hero-visual-cap{bottom:22px;font-size:26px}}
+.nextband{position:relative;overflow:hidden;isolation:isolate}
+.nextband-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;display:block}
+.nextband::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(9,8,16,.96) 0%,rgba(9,8,16,.90) 32%,rgba(9,8,16,.55) 58%,rgba(9,8,16,.12) 82%,rgba(9,8,16,.05) 100%)}
+.nextband-inner{position:relative;z-index:2}
+@media (max-width:767px){
+  .nextband-video{display:none}
+  .nextband{background:#0B0A12 url("../video/coming-soon-bg-poster.jpg") right center/cover no-repeat}
+  .nextband::after{background:linear-gradient(180deg,rgba(9,8,16,.86) 0%,rgba(9,8,16,.72) 55%,rgba(9,8,16,.80) 100%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-visual-video,.nextband-video{display:none}
+  .hero-visual{background:#0B0A12 url("../video/hero-bg-poster.jpg") center/cover no-repeat}
+  .nextband{background:#0B0A12 url("../video/coming-soon-bg-poster.jpg") right center/cover no-repeat}
+}
+/* ===== 滚动浮现（仕様準拠・JS 無効時は既定で表示）===== */
+.has-js .reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--delay,0ms)}
+.has-js .reveal.is-visible{opacity:1;transform:none}
+.has-js .reveal:nth-child(2){--delay:60ms}
+.has-js .reveal:nth-child(3){--delay:120ms}
+.has-js .reveal:nth-child(4){--delay:180ms}
+@media (prefers-reduced-motion:reduce){
+  .has-js .reveal{opacity:1 !important;transform:none !important;transition:none !important}
+}
