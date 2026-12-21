@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>figurer.jp｜フィギュア・予約・限定特典の通販</title>
+<meta name="description" content="闇を纏う造形に、光を灯す。figurer.jp は、予約受付中のフィギュアと限定特典を大きく見せる通販サイトです。">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://figurer.jp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="figurer.jp">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="figurer.jp｜フィギュア・予約・限定特典の通販">
+<meta property="og:description" content="闇を纏う造形に、光を灯す。">
+<meta property="og:url" content="https://figurer.jp/">
+<meta property="og:image" content="https://figurer.jp/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="figurer.jp">
+<meta name="twitter:description" content="闇を纏う造形に、光を灯す。">
+<meta name="twitter:image" content="https://figurer.jp/assets/img/og.png">
+<meta name="theme-color" content="#0B0A12">
+<link rel="icon" href="assets/img/favicon.png" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@700;900&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"Organization","@id":"https://figurer.jp/#org","name":"figurer.jp","url":"https://figurer.jp/","logo":"https://figurer.jp/assets/img/og.png"},
+    {"@type":"WebSite","@id":"https://figurer.jp/#website","name":"figurer.jp","url":"https://figurer.jp/","inLanguage":"ja","publisher":{"@id":"https://figurer.jp/#org"},
+     "potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://figurer.jp/search?q={search_term_string}"},"query-input":"required name=search_term_string"}}
+  ]
+}
+</script>
+</head>
+<body class="theme-dark">
+<a class="skip" href="#main">本文へスキップ</a>
+
+<!-- 1. Announcement -->
+<div class="announce" id="announce" role="region" aria-label="お知らせ">
+  <div class="wrap">
+    <span class="announce-track" id="announceTrack"><span id="announceText"></span></span>
+    <button class="announce-close" id="announceClose" aria-label="お知らせを閉じる">×</button>
+  </div>
+</div>
+
+<!-- 2. Header -->
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html" aria-label="figurer.jp ホーム">
+      <img class="logo-img" src="assets/img/figurer-logo.png" alt="" width="34" height="34">
+      <span>figurer.jp<small>FIGURE ONLINE STORE</small></span>
+    </a>
+    <form class="search" id="searchForm" role="search" action="coming-soon.html" method="get">
+      <input type="search" name="q" id="searchInput" placeholder="作品名・シリーズで探す" aria-label="商品を検索">
+      <button type="submit" aria-label="検索">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+    </form>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="#collection">コレクション</a>
+      <a href="#board">状態</a>
+      <a href="#ranking">ランキング</a>
+      <a href="#reviews">レビュー</a>
+      <a href="#news">お知らせ</a>
+    </nav>
+    <div class="h-actions">
+      <a class="icon-btn" href="coming-soon.html?p=/cart" aria-label="カート">
+        <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 12H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg>
+        <span class="cart-badge" id="cartBadge" hidden>0</span>
+      </a>
+      <a class="icon-btn" href="coming-soon.html?p=/mypage" aria-label="マイページ">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+      </a>
+      <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-bg" data-close></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="メニュー">
+    <div class="drawer-head">
+      <strong>メニュー</strong>
+      <button class="icon-btn" data-close aria-label="メニューを閉じる">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <form class="drawer-search" action="coming-soon.html" method="get" role="search">
+      <input type="search" name="q" placeholder="商品を検索" aria-label="商品を検索">
+      <button class="btn btn--primary btn--sm" type="submit">検索</button>
+    </form>
+    <a href="#collection">コレクション</a>
+    <a href="#board">いまの状態</a>
+    <a href="#ranking">ランキング</a>
+    <a href="#reviews">レビュー</a>
+    <a href="#calendar">今後の予定</a>
+    <a href="#news">お知らせ</a>
+    <a href="coming-soon.html?p=/mypage">マイページ</a>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- 3. Hero（ダーク・大図） -->
+  <section class="hero hero--dark">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">FIGURER.JP — ARCHIVE OF FORM</p>
+          <h1>闇を纏う造形に、<br><em>光を灯す。</em></h1>
+          <div class="hero-rule" aria-hidden="true"></div>
+          <p class="hero-sub">予約受付中・完売御礼、続々降臨中。<br>数は多くない。だから、大きく見せる。</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#collection">コレクションを見る</a>
+            <a class="btn btn--ghost" href="#board">予約受付中を見る</a>
+          </div>
+          <p class="hero-note">※ 価格・締切・発売日は予告なく変更となる場合があります。</p>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/img/hero-dark.svg" alt="figurer.jp のキービジュアル" width="1600" height="1000" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. コレクション（大カード 4 体） -->
+  <section class="module" id="collection" aria-labelledby="h-collection">
+    <div class="wrap">
+      <div class="sec-head sec-head--dark">
+        <div><span class="eyebrow">THE COLLECTION</span><h2 id="h-collection">コレクション — 現在公開中</h2></div>
+        <a class="more" href="products/index.html">一覧ページへ</a>
+      </div>
+      <div class="showcase" id="showcase"></div>
+    </div>
+  </section>
+
+  <!-- 5. いまの状態（BOARD） -->
+  <section class="module" id="board" aria-labelledby="h-board">
+    <div class="wrap">
+      <div class="sec-head sec-head--dark">
+        <div><span class="eyebrow">STATUS</span><h2 id="h-board">いまの状態</h2></div>
+      </div>
+      <div class="board">
+        <div class="board-col">
+          <h3>予約受付中</h3>
+          <ul id="boardFix"></ul>
+        </div>
+        <div class="board-col">
+          <h3>完売御礼（販売終了）</h3>
+          <ul id="boardLive"></ul>
+        </div>
+        </div>
+    </div>
+  </section>
+
+  <!-- 6. ランキング -->
+  <section class="module" id="ranking" aria-labelledby="h-ranking">
+    <div class="wrap">
+      <div class="sec-head sec-head--dark">
+        <div><span class="eyebrow">RANKING</span><h2 id="h-ranking">人気順位</h2></div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="ランキング期間">
+        <button class="tab" role="tab" id="tab-all" aria-controls="rankList" aria-selected="true" data-rank="all">総合</button>
+        <button class="tab" role="tab" id="tab-daily" aria-controls="rankList" aria-selected="false" data-rank="daily" tabindex="-1">日間</button>
+        <button class="tab" role="tab" id="tab-weekly" aria-controls="rankList" aria-selected="false" data-rank="weekly" tabindex="-1">週間</button>
+        <button class="tab" role="tab" id="tab-monthly" aria-controls="rankList" aria-selected="false" data-rank="monthly" tabindex="-1">月間</button>
+      </div>
+      <ol class="rank-list" id="rankList" role="tabpanel" aria-labelledby="tab-all"></ol>
+    </div>
+  </section>
+
+  <!-- 7. レビュー -->
+  <section class="module" id="reviews" aria-labelledby="h-reviews">
+    <div class="wrap">
+      <div class="sec-head sec-head--dark">
+        <div><span class="eyebrow">REVIEWS</span><h2 id="h-reviews">過去実績（一騎当千）の表示例</h2></div>
+        <a class="more" href="https://www.instagram.com/figurer_media/" target="_blank" rel="noopener">公式Instagramへ</a>
+      </div>
+      <p class="review-note"><span class="chip-ex">過去実績（一騎当千）の表示例</span>こちらは過去に販売した一騎当千（関羽雲長 SKU1・SKU2）の表示例です。進撃の巨人の商品に対する評価ではありません。</p>
+      <div class="reviews" id="reviewList"></div>
+    </div>
+  </section>
+
+  <!-- 8. 次回作（予告・ダークバンド） -->
+  <section class="module" id="next" aria-labelledby="h-next">
+    <div class="wrap">
+      <div class="nextband">
+        <span class="eyebrow">NEXT — COMING SOON</span>
+        <h2 id="h-next">次なる造形は、<br>まだ闇の中に。</h2>
+        <p>本数は、増やす。ではなく、増えたときに、また大きく見せる。<br>次の予約は、お知らせでいちばんに。</p>
+        <a class="btn btn--ghost" href="#board">予約受付中を見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. 今後の予定（カレンダー導線） -->
+  <section class="module" id="calendar" aria-labelledby="h-calendar">
+    <div class="wrap">
+      <div class="sec-head sec-head--dark">
+        <div><span class="eyebrow">SCHEDULE</span><h2 id="h-calendar">今後の予定</h2></div>
+        <a class="more" href="coming-soon.html?p=/calendar">カレンダーを見る</a>
+      </div>
+      <ul class="cal-list" id="calList"></ul>
+    </div>
+  </section>
+
+  <!-- 10. お知らせ -->
+  <section class="module" id="news" aria-labelledby="h-news">
+    <div class="wrap">
+      <div class="sec-head sec-head--dark">
+        <div><span class="eyebrow">NEWS</span><h2 id="h-news">お知らせ</h2></div>
+        <a class="more" href="coming-soon.html?p=/news">一覧を見る</a>
+      </div>
+      <ul class="news" id="newsList"></ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="index.html"><img class="logo-img" src="assets/img/figurer-logo.png" alt="" width="34" height="34"><span>figurer.jp</span></a>
+        <p class="foot-desc">闇を纏う造形に、光を灯す。<br>数は多くない。だから、大きく見せる。</p>
+        <a class="foot-ig" href="https://www.instagram.com/figurer_media/" target="_blank" rel="noopener" aria-label="公式Instagram（@figurer_media）"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg><span>@figurer_media</span></a>
+      </div>
+      <div class="foot-col">
+        <h3>SHOPPING</h3>
+        <ul>
+          <li><a href="products/index.html">商品一覧</a></li>
+          <li><a href="#board">いまの状態</a></li>
+          <li><a href="coming-soon.html?p=/ranking">ランキング</a></li>
+          <li><a href="legal/returns.html">配送・お支払い・返品について</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>SUPPORT</h3>
+        <ul>
+          <li><a href="coming-soon.html?p=/help">ヘルプ・よくある質問</a></li>
+          <li><a href="coming-soon.html?p=/contact">お問い合わせ</a></li>
+          <li><a href="coming-soon.html?p=/mypage">マイページ</a></li>
+          <li><a href="coming-soon.html?p=/cart">カート</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>COMPANY / LEGAL</h3>
+        <ul>
+          <li><a href="legal/tokushoho.html">特定商取引法に基づく表記</a></li>
+          <li><a href="legal/privacy.html">プライバシーポリシー</a></li>
+          <li><a href="legal/returns.html#returns">返品・交換について</a></li>
+          <li><a href="coming-soon.html?p=/about">会社概要</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 figurer.jp</span>
+      <span>※ 表示価格・在庫・発売日は予告なく変更となる場合があります。</span>
+    </div>
+    <p class="foot-note">販売元：株式会社ウッズ・コーポレーション（〒460-0011 愛知県名古屋市中区大須1-7-14 パークIMビル2F）。<br>商品画像は提供素材・公式 Instagram（<a href="https://www.instagram.com/figurer_media/" target="_blank" rel="noopener">@figurer_media</a>）の投稿より。表示価格・在庫・発売日は予告なく変更となる場合があります。</p>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# figurer.jp — 正式公開までクロールを閉じています（全ページ noindex 維持中）
+User-agent: *
+Disallow: /
+
+Sitemap: https://figurer.jp/sitemap.xml

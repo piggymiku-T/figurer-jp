@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="figurer.jp キービジュアル">
+<defs>
+ <radialGradient id="hg" cx="72%" cy="42%" r="78%"><stop offset="0" stop-color="#2d2254"/><stop offset=".55" stop-color="#141126"/><stop offset="1" stop-color="#08070E"/></radialGradient>
+ <linearGradient id="hl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B6BFF"/><stop offset="1" stop-color="#E11D48" stop-opacity=".55"/></linearGradient>
+ <linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2f68"/><stop offset="1" stop-color="#171331"/></linearGradient>
+</defs>
+<rect width="1600" height="1000" fill="url(#hg)"/>
+<circle cx="1090" cy="480" r="330" fill="none" stroke="url(#hl)" stroke-width="2" opacity=".85"/>
+<circle cx="1090" cy="480" r="250" fill="#181430" opacity=".9"/>
+<circle cx="1090" cy="368" r="96" fill="url(#hb)"/>
+<circle cx="1090" cy="368" r="96" fill="none" stroke="#8B6BFF" stroke-opacity=".38" stroke-width="2"/>
+<path d="M880 780 Q1090 612 1300 780 L1300 900 Q1090 986 880 900 Z" fill="url(#hb)"/>
+<line x1="0" y1="880" x2="1600" y2="880" stroke="#7C5CFF" stroke-opacity=".32" stroke-width="1"/>
+<text x="86" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="74" font-weight="700" fill="#F4F2FF" letter-spacing="3">figurer.jp</text>
+<text x="90" y="206" font-family="sans-serif" font-size="22" fill="#A78BFA" letter-spacing="11">FIGURE ONLINE STORE</text>
+<text x="90" y="838" font-family="sans-serif" font-size="27" fill="#CFC8EC" letter-spacing="5">闇を纏う造形に、光を灯す。</text>
+</svg>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ページが見つかりません｜figurer.jp</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@700;900&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="theme-dark">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="wrap header-in"><a class="logo" href="index.html"><img class="logo-img" src="assets/img/figurer-logo.png" alt="" width="34" height="34"><span>figurer.jp<small>FIGURE ONLINE STORE</small></span></a><div class="h-actions"><a class="btn btn--ghost btn--sm" href="index.html">ホームへ</a></div></div></header>
+<main class="wrap" id="main">
+  <section class="module" style="padding-top:24px">
+    <div class="nextband" style="text-align:left">
+      <span class="eyebrow">COMING SOON</span>
+      <h1 style="font-family:'Noto Serif JP',serif;font-weight:900;font-size:30px;letter-spacing:.06em;margin-top:12px;line-height:1.5">ページが見つかりません。</h1>
+      <p style="margin-top:12px;color:var(--c-text-2);font-size:14px;line-height:1.9">お探しのページは、移動または公開前の可能性があります。<br>新作・再販の情報は、公式 Instagram でいちばんに。</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="https://www.instagram.com/figurer_media/" target="_blank" rel="noopener">新作情報を受け取る（公式Instagram）</a>
+        <a class="btn btn--ghost" href="index.html">ホームへ戻る</a>
+      </div>
+      <p class="pdp-note" id="csTarget" hidden></p>
+    </div>
+    <div class="hero-visual" style="margin-top:16px;border:1px solid var(--c-border);border-radius:18px;overflow:hidden">
+      <img src="assets/img/hero-dark.svg" alt="figurer.jp のキービジュアル" width="1600" height="1000" loading="lazy" decoding="async">
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="foot-bottom"><span>© 2026 figurer.jp</span><span>Coming Soon</span></div></div></footer>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), p=q.get('p')||'', s=q.get('q')||'';
+  var t=document.getElementById('csTarget');
+  if(p){ t.hidden=false; t.textContent='アクセスしようとしたページ：'+p+(s?'（検索キーワード：'+s+'）':''); }
+})();
+</script>
+</body>
+</html>

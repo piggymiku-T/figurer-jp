@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="購入者実拍のサンプル画像">
+<rect width="400" height="400" fill="#f1f5f9"/>
+<rect x="70" y="70" width="260" height="260" rx="18" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+<circle cx="200" cy="165" r="46" fill="#dbe4ee"/><rect x="140" y="225" width="120" height="90" rx="28" fill="#dbe4ee"/>
+<text x="200" y="372" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="20" fill="#9CA3AF">購入者実拍（サンプル）</text>
+</svg>
