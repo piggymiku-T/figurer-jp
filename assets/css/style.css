@@ -280,7 +280,7 @@ h1,h2,h3,p{margin:0}
 
 /* fade-up */
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .2s ease-out,transform .2s ease-out}
-.reveal.is-in{opacity:1;transform:none}
+.reveal.is-visible{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
   .reveal{opacity:1;transform:none}
@@ -494,3 +494,39 @@ body.theme-dark{font-family:"Noto Sans JP",var(--font)}
 .pdp-cr{font-size:11px;color:var(--c-text-3);margin-top:4px;letter-spacing:.01em}
 .review-avatar{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2a2247;color:#C4B5FD;font-weight:700;font-size:12px;flex:0 0 auto;margin-right:6px}
 .theme-dark .review-avatar{background:#2a2247}
+
+/* ===== 最終パッチ：hover 演出（hover 可能デバイスのみ）===== */
+@media (hover:hover) and (pointer:fine){
+  .bigcard{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+  .bigcard:hover{transform:translateY(-6px);border-color:rgba(139,107,255,.7);box-shadow:0 18px 46px rgba(0,0,0,.55),0 0 0 1px rgba(139,107,255,.55),0 0 34px rgba(139,107,255,.32)}
+  .bigcard-media{overflow:hidden}
+  .bigcard-media img,.bigcard-media video{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .bigcard:hover .bigcard-media img,.bigcard:hover .bigcard-media video{transform:scale(1.045)}
+  .rank-item:hover,.rel-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 20px rgba(139,107,255,.22)}
+  .rank-item,.rel-card{transition:transform .3s,box-shadow .3s,border-color .3s}
+  .btn:hover{box-shadow:0 0 22px rgba(139,107,255,.38)}
+}
+/* ===== カード動画 ===== */
+.bigcard-media video.card-video{display:block;width:100%;height:100%;object-fit:cover;background:#0B0A12}
+/* ===== スクロール出現（JS が .reveal を付与。JS 無しなら .reveal が付かず白屏にならない）===== */
+.module.reveal{opacity:0;transform:translateY(22px)}
+.module.reveal.is-visible{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){
+  .module.reveal{opacity:1;transform:none;transition:none}
+  .bigcard,.bigcard-media img,.bigcard-media video,.rank-item,.rel-card{transition:none}
+  .bigcard:hover{transform:none}
+}
+/* ===== カスタムカーソル（通常カーソル非表示・入力欄は通常）===== */
+.cursor-dot,.cursor-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .2s}
+html.has-cursor .cursor-dot,html.has-cursor .cursor-ring{opacity:1}
+.cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#E9D48A;box-shadow:0 0 10px rgba(233,212,138,.65)}
+.cursor-ring{width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1px solid rgba(139,107,255,.75);box-shadow:0 0 18px rgba(139,107,255,.35);transition:opacity .2s,width .22s,height .22s,margin .22s,border-color .22s,background .22s}
+.cursor-ring.is-hot{width:46px;height:46px;margin:-23px 0 0 -23px;border-color:rgba(233,212,138,.85);background:rgba(139,107,255,.08)}
+.cursor-ring.is-down{width:20px;height:20px;margin:-10px 0 0 -10px;background:rgba(139,107,255,.22)}
+@media (hover:hover) and (pointer:fine){
+  html.has-cursor,html.has-cursor *{cursor:none !important}
+  html.has-cursor.cursor-text,html.has-cursor.cursor-text *{cursor:text !important}
+  html.has-cursor.cursor-text .cursor-ring{opacity:0}
+  html.has-cursor.cursor-text .cursor-dot{opacity:0}
+}
+@media (hover:none),(pointer:coarse){ .cursor-dot,.cursor-ring{display:none !important} }

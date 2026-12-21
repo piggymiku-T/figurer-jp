@@ -41,7 +41,7 @@
         '<a class="bigcard-media" href="' + productUrl(p) + '" data-track="card_click" data-slug="' + esc(p.slug) + '" aria-label="' + esc(p.title) + ' の詳細">' +
           '<span class="bigcard-no">No.' + no + '</span>' +
           '<span class="bigcard-status"><span class="pill ' + st.pill + '"><span class="pill-dot"></span>' + st.label + '</span></span>' +
-          '<img src="' + esc(p.images[0].url) + '" alt="' + esc(p.images[0].alt) + '" width="900" height="1200" loading="lazy" decoding="async">' +
+          ((p.card_video && p.video) ? '<video class="card-video" muted loop playsinline preload="metadata" poster="' + esc(p.video.poster) + '" width="900" height="1200" aria-label="' + esc(p.title) + ' の販促映像"><source src="' + esc(p.video.src) + '" type="video/mp4"></video>' : '<img src="' + esc(p.images[0].url) + '" alt="' + esc(p.images[0].alt) + '" width="900" height="1200" loading="lazy" decoding="async">') +
           (p.sample_overlay ? '<span class="sample-mark" aria-hidden="true">SAMPLE</span><span class="sample-cr" aria-hidden="true">' + esc(p.copyright) + '</span>' : '') +
         '</a>' +
         '<div class="bigcard-body">' +
@@ -206,15 +206,83 @@
     track(el.getAttribute('data-track'), { slug: el.getAttribute('data-slug') || undefined, label: (el.textContent || '').trim().slice(0, 40) });
   });
 
-  /* ---------- 出現アニメ ---------- */
+  /* ---------- 出現アニメ（.reveal → .is-visible／JS 無効時は最初から表示） ---------- */
   if ('IntersectionObserver' in window) {
     var mods = $$('.module');
     mods.forEach(function (m) { m.classList.add('reveal'); });
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -40px 0px', threshold: 0.02 });
     mods.forEach(function (m) { io.observe(m); });
+    /* フォールバック：IO が発火しない環境でも必ず表示（rAF/scroll/load） */
+    var pending = mods.slice();
+    function sweep() {
+      var h = window.innerHeight || document.documentElement.clientHeight;
+      pending = pending.filter(function (m) {
+        var r = m.getBoundingClientRect();
+        if (r.top < h * 0.95 && r.bottom > 0) { m.classList.add('is-visible'); try { io.unobserve(m); } catch (e) {} return false; }
+        return true;
+      });
+    }
+    var ticking = false;
+    function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; sweep(); }); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('load', sweep);
+    sweep(); setTimeout(sweep, 300);
+  } else {
+    $$('.module').forEach(function (m) { m.classList.add('is-visible'); });
   }
+
+  /* ---------- カード動画（SKU1）：PC=hover 再生／タッチ=ミュート自動再生 ---------- */
+  (function initCardVideos() {
+    var vids = $$('video.card-video');
+    if (!vids.length) return;
+    var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    vids.forEach(function (v) {
+      var card = v.closest('.bigcard') || v.parentNode;
+      if (canHover) {
+        card.addEventListener('mouseenter', function () { try { v.currentTime = 0; } catch (e) {} v.play().catch(function () {}); });
+        card.addEventListener('mouseleave', function () { v.pause(); try { v.currentTime = 0; } catch (e) {} });
+        card.addEventListener('focusin', function () { v.play().catch(function () {}); });
+        card.addEventListener('focusout', function () { v.pause(); });
+      } else {
+        v.muted = true; v.setAttribute('autoplay', ''); v.setAttribute('loop', '');
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      }
+    });
+  })();
+
+  /* ---------- カスタムカーソル（.cursor-dot / .cursor-ring） ---------- */
+  (function initCursor() {
+    var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!fine) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dot = document.createElement('div'); dot.className = 'cursor-dot'; dot.setAttribute('aria-hidden', 'true');
+    var ring = document.createElement('div'); ring.className = 'cursor-ring'; ring.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(dot); document.body.appendChild(ring);
+    document.documentElement.classList.add('has-cursor');
+    var x = -100, y = -100, rx = -100, ry = -100, raf = 0;
+    function isField(el) { return el && (el.closest('input, textarea, select, [contenteditable="true"]')); }
+    function isHot(el) { return el && (el.closest('a, button, .bigcard, .rank-item, .rel-card, .foot-ig, video, summary, label')); }
+    function tick() {
+      if (reduce) { rx = x; ry = y; } else { rx += (x - rx) * 0.18; ry += (y - ry) * 0.18; }
+      ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
+      raf = requestAnimationFrame(tick);
+    }
+    document.addEventListener('mousemove', function (e) {
+      x = e.clientX; y = e.clientY;
+      dot.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      var field = isField(e.target);
+      document.documentElement.classList.toggle('cursor-text', !!field);
+      ring.classList.toggle('is-hot', !field && !!isHot(e.target));
+      if (!raf) tick();
+    }, { passive: true });
+    document.addEventListener('mousedown', function () { ring.classList.add('is-down'); });
+    document.addEventListener('mouseup', function () { ring.classList.remove('is-down'); });
+    document.addEventListener('mouseleave', function () { dot.style.opacity = '0'; ring.style.opacity = '0'; });
+    document.addEventListener('mouseenter', function () { dot.style.opacity = ''; ring.style.opacity = ''; });
+  })();
 
   window.figurer = { track: track, products: P };
 })();
