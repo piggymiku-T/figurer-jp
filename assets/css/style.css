@@ -601,3 +601,28 @@ html.has-cursor .cursor-dot,html.has-cursor .cursor-ring{opacity:1}
 @media (prefers-reduced-motion:reduce){
   .has-js .reveal{opacity:1 !important;transform:none !important;transition:none !important}
 }
+
+/* ===== トースト：画面上部に大きく表示（見落とし防止・押しやすいCTA） ===== */
+.toast{top:calc(env(safe-area-inset-top,0px) + 78px);bottom:auto;left:0;right:0;margin:0 auto;transform:translateY(-18px);
+  right:0;left:0;margin:0 auto;width:-moz-fit-content;width:fit-content;max-width:min(720px,calc(100% - 24px));transform:translateY(-18px);
+  align-items:center;gap:10px;padding:14px 14px 14px 16px;border-radius:16px;
+  background:#17132b;border:1px solid rgba(139,107,255,.9);
+  box-shadow:0 18px 48px rgba(0,0,0,.7),0 0 34px rgba(139,107,255,.45);font-size:14px;line-height:1.5}
+.toast.is-show{transform:translateY(0)}
+.toast-icon{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#8B6BFF;color:#0B0A12;font-weight:900;font-size:15px}
+.toast-msg{flex:1 1 auto;font-weight:600}
+.toast-link{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:12px;
+  background:linear-gradient(180deg,#9d80ff,#7b5cff);color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;
+  box-shadow:0 8px 20px rgba(124,92,255,.45)}
+.toast-link:hover{filter:brightness(1.08)}
+.toast-close{flex:0 0 auto;background:none;border:0;color:#b9b2d6;font-size:20px;line-height:1;cursor:pointer;padding:6px 4px}
+@media (max-width:720px){
+  .toast{left:10px;right:10px;width:auto;margin:0;max-width:none;transform:translateY(-18px);flex-wrap:wrap;padding:12px 12px 12px 14px;gap:8px 10px}
+  .toast.is-show{transform:none}
+  .toast-icon{order:1}
+  .toast-msg{order:2;flex:1 1 0;min-width:0}
+  .toast-close{order:3}
+  .toast-link{order:4;flex:1 1 100%}
+}
+@keyframes badgePop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.cart-badge.is-pop{animation:badgePop .45s ease}
