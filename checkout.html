@@ -62,10 +62,23 @@
     <h2 style="font-family:var(--font-serif);margin:6px 0 2px">ご予約ありがとうございます</h2>
     <p style="font-size:12px;color:var(--c-text-3);margin:0">注文番号</p>
     <p class="order-id" id="orderId"></p>
-    <p>最後に、下のボタンから<strong>ご注文内容を記載したメール</strong>を送信してください。<br>担当者より決済方法とお支払いのご案内をお送りします（決済時にご案内）。</p>
+    <p id="doneLead">最後に、下のボタンから<strong>ご注文内容を記載したメール</strong>を送信してください。<br>担当者より決済方法とお支払いのご案内をお送りします（決済時にご案内）。</p>
+    <p id="autoStatus" class="hidden" style="font-size:13.5px"></p>
     <div class="cart-actions" style="justify-content:center"><a class="btn btn--primary" id="mailBtn" href="#">ご注文内容をメールで送信</a><button class="btn btn--ghost" type="button" id="copyBtn">内容をコピー</button><a class="btn btn--ghost" href="products/index.html">買い物を続ける</a></div>
     <p style="font-size:12px;color:var(--c-text-3);margin-top:12px" id="mailNote">送信先：contact@woods-corp.jp</p>
+    <p style="font-size:12px;color:var(--c-text-3)">ご注文内容は <a href="order-lookup.html">注文照会</a> からも確認できます（ご注文番号＋メールアドレス）。</p>
     <pre class="mail-preview" id="mailPreview"></pre>
+    <div class="pay-box" style="text-align:left;margin-top:14px">
+      <strong style="font-size:13px">お支払い方法：銀行振込（ご注文日から 7 日以内）</strong>
+      <div style="font-size:13px;line-height:1.9;margin-top:6px">
+        GMOあおぞらネット銀行<br>法人営業部（支店コード：101）<br>普通：2337679<br>口座名義：カ）ウッズコーポレーション
+      </div>
+      <p style="font-size:12px;line-height:1.8;color:var(--c-text-3);margin:8px 0 0">
+        ※ 振込手数料はお客様のご負担となります。<br>
+        ※ お振込の際は、<strong>振込依頼人名の先頭に注文番号</strong>を入れてください。<br>
+        ※ 7 日以内にお振込みが確認できない場合は、キャンセルとなる場合があります。
+      </p>
+    </div>
   </div>
 </section>
 
@@ -73,6 +86,7 @@
 <footer class="site-footer"><div class="wrap"><div class="foot-bottom"><span>© 2026 figurer.jp</span><span><a href="legal/tokushoho.html">特定商取引法</a> ／ <a href="legal/privacy.html">プライバシーポリシー</a> ／ <a href="legal/returns.html">配送・返品</a> ／ <a href="help.html">ヘルプ</a></span></div><p class="foot-note">販売元：株式会社ウッズ・コーポレーション。お問い合わせ：<a href="mailto:contact@woods-corp.jp">contact@woods-corp.jp</a></p></div></footer>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/shop.js"></script>
+<script src="assets/js/order-config.js"></script>
 <script>
 (function(){
   var items=FIGSHOP.items();
@@ -147,6 +161,36 @@
     document.getElementById('mailPreview').textContent=body;
     document.getElementById('mailBtn').href='mailto:contact@woods-corp.jp?subject='+encodeURIComponent('【figurer.jp】ご予約のお申込み '+orderId)+'&body='+encodeURIComponent(body);
     document.getElementById('copyBtn').onclick=function(){ try{ navigator.clipboard.writeText(body).then(function(){ FIGSHOP.toast('ご注文内容をコピーしました'); },function(){ FIGSHOP.toast('コピーできませんでした'); }); }catch(e){ FIGSHOP.toast('コピーできませんでした'); } };
+    /* 自動送信（endpoint 設定時）：注文を contact@woods-corp.jp へ送信＋顧客へ自動返信 */
+    var cfg = window.FIG_ORDER || {};
+    var st = document.getElementById('autoStatus');
+    var lead = document.getElementById('doneLead');
+    var payload = {id:orderId, at:d.toISOString(), items:order.items.map(function(it){return {slug:it.slug,title:it.title,price:it.price,qty:1};}), sub:order.sub,
+      shipping:'無料（早期予約キャンペーン）', total:order.sub,
+      name:order.name, kana:order.kana, zip:order.zip, pref:order.pref, addr:order.addr, bldg:order.bldg, tel:order.tel, email:order.email, note:order.note,
+      status:'ご予約受付（決済時にご案内）', page:location.href, ua:navigator.userAgent};
+    if (cfg.apiBase) {
+      var api=(cfg.apiBase||'').replace(/\/$/,'');
+      var ptoken=''; try{ ptoken=localStorage.getItem('figurer.auth.v1')||''; }catch(e){}
+      if (lead) lead.innerHTML = 'ご注文を受け付けました。<strong>自動でお送りしました</strong>（控えのメールが届きます）。<br>担当者より決済方法とお支払いのご案内をお送りします（決済時にご案内）。';
+      if (st) { st.classList.remove('hidden'); st.textContent = '送信中…'; }
+      fetch(api + '/api.php?action=order', {method:'POST', headers: (ptoken ? {'Content-Type':'application/json','Authorization':'Bearer '+ptoken} : {'Content-Type':'application/json'}), body: JSON.stringify(payload)})
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          if (j && j.ok) { if (st) st.innerHTML = '✅ 注文を送信しました（注文番号 ' + (j.id||orderId) + '）。このままお待ちください。'; }
+          else {
+            var msg = j && j.error==='sold_out' ? '申し訳ありません、ただいま在庫上限に達しました。' : (j && j.message ? j.message : '自動送信に失敗しました。下の「ご注文内容をメールで送信」からお送りください。');
+            if (st) st.innerHTML = '⚠️ ' + msg;
+          }
+        })
+        .catch(function(){ if (st) st.innerHTML = '⚠️ 自動送信に失敗しました。下の「ご注文内容をメールで送信」からお送りください。'; });
+    } else if (cfg.endpoint) {
+      if (lead) lead.innerHTML = 'ご注文を受け付けました。<strong>自動でお送りしました</strong>（控えのメールが届きます）。<br>担当者より決済方法とお支払いのご案内をお送りします（決済時にご案内）。';
+      if (st) { st.classList.remove('hidden'); st.textContent = '送信中…'; }
+      fetch(cfg.endpoint, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)})
+        .then(function(){ if (st) st.innerHTML = '✅ 注文を送信しました（注文番号 '+orderId+'）。このままお待ちください。'; })
+        .catch(function(){ if (st) st.innerHTML = '⚠️ 自動送信に失敗しました。下の「ご注文内容をメールで送信」からお送りください。'; });
+    }
     show(3);
   });
 })();

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>会員メニュー｜figurer.jp</title>
+<meta name="description" content="figurer.jp 会員登録・ログイン・マイページ。">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@700;900&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="theme-dark">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="wrap header-in">
+  <a class="logo" href="index.html" aria-label="figurer.jp ホーム"><img class="logo-img" src="assets/img/figurer-logo.png" alt="" width="34" height="34"><span>figurer.jp<small>FIGURE ONLINE STORE</small></span></a>
+  <div class="h-actions">
+    <a class="icon-btn" href="cart.html" aria-label="カート"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 12H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg><span class="cart-badge" id="cartBadge" hidden>0</span></a>
+    <a class="icon-btn" href="member.html" aria-label="会員"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></a>
+    <a class="btn btn--ghost btn--sm" href="index.html">ホームへ</a>
+  </div>
+</div></header>
+<main class="wrap shop-wrap" id="main">
+<nav class="crumb page-head" aria-label="パンくず" style="padding-bottom:0"><a href="index.html">ホーム</a> ／ 会員</nav>
+<h1 style="font-family:var(--font-serif);font-size:clamp(24px,4vw,38px);margin:6px 0 6px">会員メニュー</h1>
+<div id="authNotice" class="pdp-note"></div>
+<div id="authTabs" class="cart-actions" style="margin-top:0">
+  <button class="btn btn--ghost btn--sm" type="button" data-tab="login">ログイン</button>
+  <button class="btn btn--ghost btn--sm" type="button" data-tab="register">新規登録</button>
+</div>
+
+<section id="pane-login" class="hidden">
+  <form id="loginForm" class="form-grid" style="margin-top:14px;max-width:460px">
+    <div class="f-row"><label for="lgMail">メールアドレス</label><input id="lgMail" type="email" autocomplete="email" required></div>
+    <div class="f-row"><label for="lgPass">パスワード</label><input id="lgPass" type="password" autocomplete="current-password" required></div>
+    <div class="cart-actions"><button class="btn btn--primary" type="submit">ログイン</button><button class="btn btn--ghost" type="button" id="forgotBtn">パスワードを忘れた</button></div>
+    <p class="f-err" id="lgErr"></p>
+  </form>
+</section>
+
+<section id="pane-register" class="hidden">
+  <form id="regForm" class="form-grid" style="margin-top:14px;max-width:640px">
+    <div class="f-2">
+      <div class="f-row"><label for="rgName">お名前<span class="req">必須</span></label><input id="rgName" required></div>
+      <div class="f-row"><label for="rgKana">フリガナ<span class="req">必須</span></label><input id="rgKana" required></div>
+    </div>
+    <div class="f-row"><label for="rgMail">メールアドレス<span class="req">必須</span></label><input id="rgMail" type="email" autocomplete="email" required></div>
+    <div class="f-row"><label for="rgPass">パスワード（8文字以上）<span class="req">必須</span></label><input id="rgPass" type="password" autocomplete="new-password" minlength="8" required></div>
+    <div class="f-2">
+      <div class="f-row"><label for="rgZip">郵便番号</label><input id="rgZip" inputmode="numeric" placeholder="4600011"></div>
+      <div class="f-row"><label for="rgTel">電話番号</label><input id="rgTel" type="tel" placeholder="09012345678"></div>
+    </div>
+    <div class="f-row"><label for="rgPref">都道府県</label><input id="rgPref" placeholder="愛知県"></div>
+    <div class="f-row"><label for="rgAddr">市区町村・番地</label><input id="rgAddr"></div>
+    <div class="f-row"><label for="rgBldg">建物名・部屋番号</label><input id="rgBldg"></div>
+    <div class="cart-actions"><button class="btn btn--primary" type="submit">登録する</button></div>
+    <p class="f-err" id="rgErr"></p>
+    <p class="pdp-note">登録後、確認メールのリンクから認証を完了してください。</p>
+  </form>
+</section>
+
+<section id="pane-reset" class="hidden">
+  <form id="resetForm" class="form-grid" style="margin-top:14px;max-width:460px">
+    <div class="f-row"><label for="rsPass">新しいパスワード（8文字以上）</label><input id="rsPass" type="password" minlength="8" required></div>
+    <div class="cart-actions"><button class="btn btn--primary" type="submit">パスワードを再設定</button></div>
+    <p class="f-err" id="rsErr"></p>
+  </form>
+</section>
+
+<section id="pane-mypage" class="hidden">
+  <div class="cart-actions" style="margin-top:6px"><button class="btn btn--ghost btn--sm" type="button" id="logoutBtn">ログアウト</button></div>
+  <div id="mpBody" aria-live="polite" style="margin-top:12px"></div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="foot-bottom"><span>© 2026 figurer.jp</span><span><a href="legal/tokushoho.html">特定商取引法</a> ／ <a href="legal/privacy.html">プライバシーポリシー</a> ／ <a href="legal/returns.html">配送・返品</a> ／ <a href="help.html">ヘルプ</a></span></div><p class="foot-note">販売元：株式会社ウッズ・コーポレーション。お問い合わせ：<a href="mailto:contact@woods-corp.jp">contact@woods-corp.jp</a></p></div></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shop.js"></script>
+<script src="assets/js/order-config.js"></script>
+</body>
+</html>
+<script>
+(function(){
+  var cfg=window.FIG_ORDER||{}; var API=(cfg.apiBase||'').replace(/\/$/,'');
+  var KEY='figurer.auth.v1';
+  var notice=document.getElementById('authNotice');
+  var tabs=document.getElementById('authTabs');
+  function tok(){ try{ return localStorage.getItem(KEY)||''; }catch(e){ return ''; } }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
+  function yen(n){ return '¥'+Number(n).toLocaleString('ja-JP'); }
+  function show(id){ ['pane-login','pane-register','pane-mypage','pane-reset'].forEach(function(x){ document.getElementById(x).classList.toggle('hidden', x!==id); }); }
+  function api(action, opts){
+    opts=opts||{}; var h={'Content-Type':'application/json'};
+    if(tok()) h['Authorization']='Bearer '+tok();
+    return fetch(API+'/api.php?action='+action,{method:opts.method||'POST',headers:h,body:opts.body?JSON.stringify(opts.body):undefined}).then(function(r){ return r.json().catch(function(){ return {ok:false,error:'bad_response'}; }); });
+  }
+  if(!API){
+    notice.textContent='会員機能は準備中です（現在はご注文番号＋メールアドレスの「注文照会」をご利用ください）。';
+    tabs.classList.add('hidden');
+    return;
+  }
+  notice.textContent='';
+  Array.prototype.forEach.call(tabs.querySelectorAll('[data-tab]'), function(b){ b.addEventListener('click', function(){ show('pane-'+b.getAttribute('data-tab')); }); });
+
+  // パスワード再設定リンク（?reset=...）
+  var rp=new URLSearchParams(location.search).get('reset');
+  if(rp){ show('pane-reset'); document.getElementById('resetForm').addEventListener('submit', function(e){ e.preventDefault();
+    api('reset',{body:{token:rp,password:document.getElementById('rsPass').value}}).then(function(j){
+      if(j.ok){ document.getElementById('rsErr').textContent='再設定しました。ログインしてください。'; setTimeout(function(){ history.replaceState(null,'',location.pathname); show('pane-login'); }, 900); }
+      else document.getElementById('rsErr').textContent=j.message||'再設定できませんでした（リンクが無効か期限切れ）';
+    }).catch(function(){ document.getElementById('rsErr').textContent='通信に失敗しました'; }); }); }
+
+  // ログイン
+  document.getElementById('loginForm').addEventListener('submit', function(e){ e.preventDefault();
+    api('login',{body:{email:document.getElementById('lgMail').value.trim(), password:document.getElementById('lgPass').value}}).then(function(j){
+      if(j.ok){ try{ localStorage.setItem(KEY,j.token); }catch(e2){} loadMe(); }
+      else document.getElementById('lgErr').textContent=j.message||'ログインできませんでした';
+    }).catch(function(){ document.getElementById('lgErr').textContent='通信に失敗しました'; }); });
+  document.getElementById('forgotBtn').addEventListener('click', function(){
+    var m=document.getElementById('lgMail').value.trim();
+    if(!m){ document.getElementById('lgErr').textContent='メールアドレスを入力してから押してください'; return; }
+    api('forgot',{body:{email:m}}).then(function(){ document.getElementById('lgErr').textContent='登録済みのメールアドレスであれば、再設定リンクを送信しました。'; }).catch(function(){});
+  });
+  // 登録
+  document.getElementById('regForm').addEventListener('submit', function(e){ e.preventDefault();
+    var b={name:document.getElementById('rgName').value.trim(),kana:document.getElementById('rgKana').value.trim(),email:document.getElementById('rgMail').value.trim(),password:document.getElementById('rgPass').value,
+      zip:document.getElementById('rgZip').value.trim(),tel:document.getElementById('rgTel').value.trim(),pref:document.getElementById('rgPref').value.trim(),addr:document.getElementById('rgAddr').value.trim(),bldg:document.getElementById('rgBldg').value.trim()};
+    api('register',{body:b}).then(function(j){
+      if(j.ok){ document.getElementById('rgErr').textContent='確認メールを送信しました。メール内のリンクから登録を完了してください。'; document.getElementById('regForm').reset(); }
+      else document.getElementById('rgErr').textContent=j.message||'登録できませんでした';
+    }).catch(function(){ document.getElementById('rgErr').textContent='通信に失敗しました'; }); });
+  // ログアウト
+  document.getElementById('logoutBtn').addEventListener('click', function(){ api('logout',{body:{}}).then(function(){ try{ localStorage.removeItem(KEY); }catch(e){} show('pane-login'); }); });
+
+  function loadMe(){
+    if(!tok()){ show('pane-login'); return; }
+    api('me',{method:'GET'}).then(function(j){
+      if(!j.ok){ try{ localStorage.removeItem(KEY); }catch(e){} show('pane-login'); return; }
+      var m=j.member, os=j.orders||[];
+      var ordersHtml = os.length ? os.map(function(o){
+        var its=(o.items||[]).map(function(it){ return '<li><span>'+esc(it.title)+' × '+esc(it.qty)+'</span><span>'+yen(it.price)+'</span></li>'; }).join('');
+        return '<div class="cart-sum" style="margin-bottom:12px"><div class="row"><strong>'+esc(o.id)+'</strong><span>'+esc(String(o.at).slice(0,10).replace(/-/g,'.'))+'</span></div><ul class="sum-items" style="margin:8px 0 0">'+its+'</ul><div class="row total"><span>合計（税込）</span><span>'+yen(o.total)+'</span></div><div class="row"><span>状態</span><span>'+esc(o.status)+'</span></div></div>';
+      }).join('') : '<div class="empty-box"><p style="margin:0">まだご注文はありません。</p></div>';
+      document.getElementById('mpBody').innerHTML='<div class="cart-sum" style="margin-bottom:12px"><div class="row"><strong>'+esc(m.name)+'</strong><span>'+esc(m.email)+'</span></div><div class="row"><span>お届け先</span><span>〒'+esc(m.zip)+' '+esc(m.pref)+esc(m.addr)+' '+esc(m.bldg)+'</span></div><div class="row"><span>電話番号</span><span>'+esc(m.tel||'—')+'</span></div></div><h2 style="font-size:17px;margin:16px 0 8px">ご注文履歴</h2>'+ordersHtml;
+      show('pane-mypage');
+    }).catch(function(){ show('pane-login'); });
+  }
+  loadMe();
+})();
+</script>

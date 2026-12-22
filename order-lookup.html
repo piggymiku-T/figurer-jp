@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>注文照会｜figurer.jp</title>
+<meta name="description" content="figurer.jp 注文照会（ご注文番号とメールアドレスで確認）。">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@700;900&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="theme-dark">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="wrap header-in">
+  <a class="logo" href="index.html" aria-label="figurer.jp ホーム"><img class="logo-img" src="assets/img/figurer-logo.png" alt="" width="34" height="34"><span>figurer.jp<small>FIGURE ONLINE STORE</small></span></a>
+  <div class="h-actions">
+    <a class="icon-btn" href="cart.html" aria-label="カート"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 12H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg><span class="cart-badge" id="cartBadge" hidden>0</span></a>
+    <a class="icon-btn" href="mypage.html" aria-label="マイページ"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></a>
+    <a class="btn btn--ghost btn--sm" href="index.html">ホームへ</a>
+  </div>
+</div></header>
+<main class="wrap shop-wrap" id="main">
+<nav class="crumb page-head" aria-label="パンくず" style="padding-bottom:0"><a href="index.html">ホーム</a> ／ <a href="mypage.html">マイページ</a> ／ 注文照会</nav>
+<h1 style="font-family:var(--font-serif);font-size:clamp(24px,4vw,38px);margin:6px 0 6px">注文照会</h1>
+<p class="pdp-note">ご注文番号と、ご注文時に入力したメールアドレスで、別の端末からでもご注文内容を確認できます。</p>
+<form id="lkForm" class="form-grid" novalidate style="margin-top:14px">
+  <div class="f-row"><label for="lkId">ご注文番号<span class="req">必須</span></label><input id="lkId" type="text" placeholder="FG-20261222-XXXX" autocomplete="off"></div>
+  <div class="f-row"><label for="lkMail">メールアドレス<span class="req">必須</span></label><input id="lkMail" type="email" placeholder="you@example.com" autocomplete="email"></div>
+  <p class="f-err" id="lkErr"></p>
+  <div class="cart-actions"><button class="btn btn--primary" type="submit">照会する</button><a class="btn btn--ghost" href="mypage.html">マイページへ戻る</a></div>
+</form>
+<div id="lkRes" aria-live="polite"></div>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="foot-bottom"><span>© 2026 figurer.jp</span><span><a href="legal/tokushoho.html">特定商取引法</a> ／ <a href="legal/privacy.html">プライバシーポリシー</a> ／ <a href="legal/returns.html">配送・返品</a> ／ <a href="help.html">ヘルプ</a></span></div><p class="foot-note">販売元：株式会社ウッズ・コーポレーション。お問い合わせ：<a href="mailto:contact@woods-corp.jp">contact@woods-corp.jp</a></p></div></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shop.js"></script>
+<script src="assets/js/order-config.js"></script>
+</body>
+</html>
+<script>
+(function(){
+  var f=document.getElementById('lkForm'), err=document.getElementById('lkErr'), box=document.getElementById('lkRes');
+  var cfg=window.FIG_ORDER||{};
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
+  function yen(n){ return '¥'+Number(n).toLocaleString('ja-JP'); }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var id=document.getElementById('lkId').value.trim(), mail=document.getElementById('lkMail').value.trim();
+    err.textContent=''; box.innerHTML='';
+    if(!id||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){ err.textContent='ご注文番号と正しいメールアドレスを入力してください。'; return; }
+    if(!cfg.endpoint){ err.textContent='現在、注文照会は準備中です。お手数ですが contact@woods-corp.jp までご連絡ください。'; return; }
+    box.innerHTML='<p class="pdp-note">照会中…</p>';
+    fetch(cfg.endpoint+'?action=lookup&id='+encodeURIComponent(id)+'&email='+encodeURIComponent(mail))
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(!j || !j.ok || !j.order){ box.innerHTML='<div class="empty-box"><p style="margin:0 0 10px">該当するご注文が見つかりませんでした。</p><p class="pdp-note">ご注文番号とメールアドレスをご確認ください。お心当たりがない場合は <a href="contact.html">お問い合わせ</a> へ。</p></div>'; return; }
+        var o=j.order, items=(o.items||[]).map(function(it){ return '<li><span>'+esc(it.title)+' × '+esc(it.qty||1)+'</span><span>'+yen(it.price)+'</span></li>'; }).join('');
+        var at=String(o.at).slice(0,10).replace(/-/g,'.');
+        box.innerHTML='<div class="cart-sum" style="margin-top:14px"><div class="row"><strong>'+esc(o.id)+'</strong><span>'+esc(at)+'</span></div><ul class="sum-items" style="margin:8px 0 0">'+items+'</ul><div class="row total"><span>合計（税込）</span><span>'+yen(o.total)+'</span></div><div class="row"><span>状態</span><span>'+esc(o.status)+'</span></div><div class="row"><span>お届け先</span><span>'+esc(o.name)+' さま ／ 〒'+esc(o.zip)+' '+esc(o.pref)+esc(o.addr)+' '+esc(o.bldg||'')+'</span></div></div><p class="pdp-note">ご不明な点は <a href="contact.html">お問い合わせ</a> まで。</p>';
+      })
+      .catch(function(){ box.innerHTML='<p class="f-err">照会に失敗しました。通信状況をご確認のうえ、もう一度お試しください。</p>'; });
+  });
+})();
+</script>
